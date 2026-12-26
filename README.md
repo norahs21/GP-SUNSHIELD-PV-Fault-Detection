@@ -121,6 +121,7 @@ not the prediction. The sources of every fault type are listed in the E6 noteboo
 | Physical PV faults | String disconnection, recurring shading, soiling, dust after a storm, thermal derating, inverter trips | Inverter trips found in 97–98 % of their readings; the others in 0–24 % |
 | Faults of known size | Constant drop of 5–50 % and 100 % for 2 hours | Half of the readings found from a drop of about 29 % (LSTM), 27 % (BiLSTM), 26 % (GRU) |
 
+Precision, recall and F1 on the benchmark faults (test days, mean ± std of 10 seeds):
 
 | Model | Precision | Recall | F1 |
 | --- | --- | --- | --- |
@@ -128,6 +129,8 @@ not the prediction. The sources of every fault type are listed in the E6 noteboo
 | BiLSTM | 0.845 ± 0.022 | 0.502 ± 0.093 | 0.626 ± 0.076 |
 | GRU | 0.831 ± 0.024 | 0.528 ± 0.090 | 0.643 ± 0.072 |
 
+*Recall on injected faults for each drop size (test days, mean ± std of 10 seeds). The dashed line marks 50 % of
+the injected readings found.*
 
 Every injected reading of seed 42 (test days), with its original power, its value after injection, the prediction of
 the model and whether the model detected it, is in one Excel file per model:
@@ -146,3 +149,4 @@ the model and whether the model detected it, is in one Excel file per model:
 
 Future work: evaluation on confirmed fault logs, a two-sided limit, a method for small persistent shifts (such as
 CUSUM), and at least one year of data.
+
